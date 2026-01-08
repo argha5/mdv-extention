@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Markdown Viewer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="header">
+    <div class="title-row">
+      <img src="../../assets/icons/icon48.png" alt="Icon" class="logo" />
+      <h1>Markdown Viewer</h1>
+    </div>
+    <div class="version">v1.0.0</div>
+  </div>
+
+  <div class="main-content">
+
+    <!-- Quick Toggles -->
+    <div class="section toggles">
+      <div class="toggle-row">
+        <label for="theme-select">Theme</label>
+        <select id="theme-select">
+          <option value="github">GitHub</option>
+          <option value="github-dark">GitHub Dark</option>
+          <option value="solarized-light">Solarized Light</option>
+          <option value="solarized-dark">Solarized Dark</option>
+          <option value="dracula">Dracula</option>
+          <option value="monokai">Monokai</option>
+        </select>
+      </div>
+
+      <div class="toggle-row switch-row">
+        <label for="dark-mode">Dark Mode</label>
+        <label class="switch">
+          <input type="checkbox" id="dark-mode">
+          <span class="slider round"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row switch-row">
+        <label for="raw-view">Raw View</label>
+        <label class="switch">
+          <input type="checkbox" id="raw-view">
+          <span class="slider round"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row switch-row">
+        <label for="focus-mode">Focus Mode</label>
+        <label class="switch">
+          <input type="checkbox" id="focus-mode">
+          <span class="slider round"></span>
+        </label>
+      </div>
+
+      <!-- File Access Status -->
+      <div class="section access-status" id="file-access-section">
+        <div class="status-row">
+          <span class="status-icon warning">⚠️</span>
+          <span class="status-text">File Access Disabled</span>
+        </div>
+        <button id="enable-file-access" class="btn warning-btn">Enable "Allow access to file URLs"</button>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <a href="https://www.markdownviewer.dev/" target="_blank" class="btn text-btn website-link"
+        title="Visit our website">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+          <path
+            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+        </svg>
+        Website
+      </a>
+      <button id="open-settings" class="btn text-btn">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+          <path
+            d="M8 0a8.2 8.2 0 00-1.29.1 1.6 1.6 0 00-.77 2.7l.06.05c.82.68.96 1.9.31 2.75l-.26.33a1.6 1.6 0 00.32 2.36l.24.16c.86.58 1.1 1.76.51 2.62l-.24.35a1.6 1.6 0 000 1.84l4.29 4.29a1.6 1.6 0 001.84 0l.35-.24c.86-.59 2.04-.35 2.62.51l.16.24a1.6 1.6 0 002.36.32l.33-.26c.85-.65 2.07-.51 2.75.31l.05.06A1.6 1.6 0 002.8 1.29 8.2 8.2 0 000 8z"
+            transform="translate(-2 -2) scale(1.2)" />
+          <path
+            d="M9.405 1.05c-.413-1.4-2.397-1.4-2.81 0l-.1.34a1.464 1.464 0 0 1-2.105.872l-.31-.17c-1.283-.698-2.686.705-1.987 1.987l.169.311c.446.82.023 1.841-.872 2.105l-.34.1c-1.4.413-1.4 2.397 0 2.81l.34.1a1.464 1.464 0 0 1 .872 2.105l-.17.31c-.698 1.283.705 2.686 1.987 1.987l.311-.169a1.464 1.464 0 0 1 2.105.872l.1.34c.413 1.4 2.397 1.4 2.81 0l.1-.34a1.464 1.464 0 0 1 2.105-.872l.31.17c1.283.698 2.686-.705 1.987-1.987l-.169-.311a1.464 1.464 0 0 1 .872-2.105l.34-.1c1.4-.413 1.4-2.397 0-2.81l-.34-.1a1.464 1.464 0 0 1-.872-2.105l.17-.31c.698-1.283-.705-2.686-1.987-1.987l-.311.169a1.464 1.464 0 0 1-2.105-.872l-.1-.34zM8 10.93a2.929 2.929 0 1 1 0-5.86 2.929 2.929 0 0 1 0 5.86z" />
+        </svg>
+        More Settings
+      </button>
+    </div>
+
+    <script src="popup.js" type="module"></script>
+</body>
+
+</html>

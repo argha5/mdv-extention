@@ -1,0 +1,73 @@
+{
+    "manifest_version": 3,
+    "name": "Next-Gen Markdown Viewer",
+    "version": "1.0.0",
+    "description": "A powerful, fast, and privacy-first Markdown viewer with multi-parser support, themes, Mermaid diagrams, and LaTeX math rendering.",
+    "author": "Markdown Viewer Team",
+    "permissions": [
+        "activeTab",
+        "storage",
+        "scripting"
+    ],
+    "host_permissions": [
+        "file:///*",
+        "https://*/*",
+        "http://*/*"
+    ],
+    "background": {
+        "service_worker": "src/background/service-worker.js",
+        "type": "module"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "file:///*/*.md",
+                "file:///*/*.markdown",
+                "file:///*/*.mkd",
+                "file:///*/*.mdwn"
+            ],
+            "js": [
+                "vendor/marked.min.js",
+                "vendor/highlight.min.js",
+                "vendor/mermaid.min.js",
+                "vendor/katex.min.js",
+                "vendor/katex-auto-render.min.js",
+                "src/content/content-script.js"
+            ],
+            "css": [
+                "src/content/styles/base.css"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "action": {
+        "default_popup": "src/popup/popup.html",
+        "default_icon": {
+            "16": "assets/icons/icon16.png",
+            "48": "assets/icons/icon48.png",
+            "128": "assets/icons/icon128.png"
+        },
+        "default_title": "Markdown Viewer"
+    },
+    "options_ui": {
+        "page": "src/options/options.html",
+        "open_in_tab": true
+    },
+    "icons": {
+        "16": "assets/icons/icon16.png",
+        "48": "assets/icons/icon48.png",
+        "128": "assets/icons/icon128.png"
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "src/content/styles/themes/*.css",
+                "vendor/*.js",
+                "vendor/*.css"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}

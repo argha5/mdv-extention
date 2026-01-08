@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor - Markdown Viewer</title>
+    <link rel="stylesheet" href="../content/styles/base.css">
+    <link rel="stylesheet" href="editor.css">
+    <!-- Vendor Styles -->
+    <link rel="stylesheet" href="../../vendor/highlight-light.min.css" id="highlight-theme">
+    <link rel="stylesheet" href="../../vendor/katex.min.css">
+</head>
+
+<body>
+    <div class="editor-container">
+        <header class="toolbar">
+            <div class="toolbar-left">
+                <button id="btn-open" class="btn primary">Open File</button>
+                <button id="btn-save" class="btn">Save</button>
+                <button id="btn-save-as" class="btn">Save As...</button>
+                <span class="divider">|</span>
+                <span id="file-name" class="file-info">Untitled.md</span>
+                <span id="unsaved-indicator" class="unsaved-dot hidden">●</span>
+            </div>
+            <div class="toolbar-right">
+                <button id="btn-toggle-sidebar" class="btn icon-btn" title="Toggle Outline">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path
+                            d="M2 3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 2 4V3zm0 4a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 2 8V7zm0 4a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-1z" />
+                    </svg>
+                </button>
+                <button id="btn-theme" class="btn icon-btn" title="Toggle Theme">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path
+                            d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8z" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="split-view">
+            <div id="sidebar" class="sidebar hidden"></div>
+            <div class="pane editor-pane">
+                <div class="line-numbers" id="line-numbers"></div>
+                <textarea id="markdown-editor" spellcheck="false"
+                    placeholder="# Start typing or open a file..."></textarea>
+            </div>
+            <div class="gutter" id="gutter"></div>
+            <div class="pane preview-pane">
+                <article id="preview-content" class="markdown-body mv-content"></article>
+            </div>
+        </main>
+
+        <!-- Search Overlay -->
+        <div id="search-overlay" class="search-overlay hidden">
+            <div class="search-box">
+                <div class="search-row">
+                    <input type="text" id="search-input" placeholder="Find..." />
+                    <span id="search-count">0/0</span>
+                    <button id="btn-find-prev">↑</button>
+                    <button id="btn-find-next">↓</button>
+                    <button id="btn-search-close">×</button>
+                </div>
+                <div class="search-row replace-row hidden" id="replace-row">
+                    <input type="text" id="replace-input" placeholder="Replace with..." />
+                    <button id="btn-replace">Replace</button>
+                    <button id="btn-replace-all">All</button>
+                </div>
+                <div class="search-options">
+                    <button id="btn-toggle-replace" class="link-btn">Toggle Replace</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="status-bar">
+            <div class="status-left">
+                <span id="cursor-pos">Ln 1, Col 1</span>
+                <span id="word-count">0 words</span>
+            </div>
+            <div class="status-right">
+                <span id="status-msg">Ready</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Vendor Scripts -->
+    <script src="../../vendor/marked.min.js"></script>
+    <script src="../../vendor/mermaid.min.js"></script>
+    <script src="../../vendor/katex.min.js"></script>
+    <script src="../../vendor/katex-auto-render.min.js"></script>
+    <script src="../../vendor/highlight.min.js"></script>
+
+    <!-- Editor Script -->
+    <script type="module" src="editor.js"></script>
+</body>
+
+</html>
